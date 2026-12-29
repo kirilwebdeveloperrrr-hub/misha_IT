@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Історія Міші в таборі IT FREINDS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap');
+
+    :root {
+      --bg-sky: #e0f4ff;
+      --ink: #1e293b;
+      --card-bg: #ffffff;
+      --accent-blue: #3b82f6;
+      --accent-yellow: #facc15;
+      --accent-pink: #ec4899;
+      --accent-green: #22c55e;
+      --accent-orange: #f97316;
+      --neon-cyan: #00f5d4;
+      --neon-purple: #9b5de5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #dff3ff 0%, #fef9c3 48%, #ffedd5 82%, #ede9fe 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .comic-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Navigation bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px solid var(--ink);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      background: #0f172a;
+      color: var(--neon-cyan);
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--accent-pink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1.15rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      background: #fff;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-yellow);
+      transform: translateY(-2px);
+    }
+
+    /* Container & Comic Cards */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .comic-panel {
+      background: var(--card-bg);
+      border: 5px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 var(--ink);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel-header {
+      padding: 20px 28px;
+      border-bottom: 5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      background: var(--ink);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.9rem;
+      color: var(--ink);
+    }
+
+    .panel-body {
+      padding: 28px;
+    }
+
+    .story-text {
+      font-size: 1.15rem;
+      line-height: 1.65;
+      font-weight: 700;
+      margin-bottom: 22px;
+      background: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 3px dashed #94a3b8;
+    }
+
+    /* Section 1: Hero & Camp Arch */
+    .hero-header {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+    }
+
+    .scene-box {
+      width: 100%;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #bae6fd;
+      position: relative;
+    }
+
+    .scene-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .neon-sign-text {
+      animation: neonPulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      from {
+        filter: drop-shadow(0 0 4px #00f5d4) drop-shadow(0 0 10px #00bbf9);
+      }
+      to {
+        filter: drop-shadow(0 0 8px #00f5d4) drop-shadow(0 0 18px #f15bb5);
+      }
+    }
+
+    .cloud-float {
+      animation: cloudDrift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(-12px); }
+      to { transform: translateX(18px); }
+    }
+
+    /* Section 2: Campfire & Friends */
+    .friends-header {
+      background: linear-gradient(135deg, #fb923c, #facc15);
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      padding: 14px 18px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-top: 16px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .friend-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .comic-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 16px;
+      border: 4px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      color: var(--ink);
+    }
+
+    .comic-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .comic-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-pink { background: #f9a8d4; }
+    .btn-blue { background: #93c5fd; }
+    .btn-green { background: #86efac; }
+    .btn-yellow { background: #fde047; }
+    .btn-purple { background: #d8b4fe; }
+
+    .fire-flicker {
+      transform-origin: center bottom;
+      animation: flicker 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scaleY(0.92) scaleX(1.04); }
+      to { transform: scaleY(1.08) scaleX(0.96); }
+    }
+
+    /* Section 3: Coding & Robot */
+    .coding-header {
+      background: linear-gradient(135deg, #4ade80, #2dd4bf);
+    }
+
+    .coding-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 768px) {
+      .coding-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-box {
+      background: #0f172a;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .editor-top {
+      background: #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 3px solid #334155;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #facc15; }
+    .dot-g { background: #22c55e; }
+
+    .file-tab {
+      margin-left: 10px;
+      color: #38bdf8;
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    .code-area {
+      padding: 18px;
+      color: #e2e8f0;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      line-height: 1.65;
+      flex-grow: 1;
+      white-space: pre-wrap;
+    }
+
+    .kw { color: #f472b6; font-weight: bold; }
+    .fn { color: #38bdf8; }
+    .str { color: #fde047; }
+    .cm { color: #94a3b8; font-style: italic; }
+
+    .editor-footer {
+      padding: 14px 18px;
+      background: #1e293b;
+      border-top: 3px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .robot-stage {
+      background: #f0f9ff;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .robot-svg {
+      width: 180px;
+      height: 190px;
+      transition: transform 0.3s;
+    }
+
+    .robot-dancing {
+      animation: robotDance 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes robotDance {
+      0% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-18px) rotate(0deg); }
+      100% { transform: translateY(0) rotate(6deg); }
+    }
+
+    .robot-status {
+      font-weight: 800;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Section 4: Fun & Celebration */
+    .fun-header {
+      background: linear-gradient(135deg, #f472b6, #a78bfa);
+    }
+
+    .party-stage {
+      position: relative;
+      text-align: center;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, #faf5ff 0%, #fce7f3 100%);
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .big-fun-btn {
+      font-size: 1.4rem;
+      padding: 18px 34px;
+      background: linear-gradient(90deg, #facc15, #fb923c);
+      margin: 18px 0 8px;
+    }
+
+    .fun-counter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    /* Confetti & Music Notes Overlay */
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      font-size: 1.5rem;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.2;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="fx-layer"></div>
+
+  <nav class="navbar">
+    <div class="logo-badge">IT FREINDS 🏕️</div>
+    <div class="nav-links">
+      <a href="#arrival">1. Приїзд</a>
+      <a href="#friends">2. Друзі</a>
+      <a href="#coding">3. Код</a>
+      <a href="#fun">4. Веселощі</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- РОЗДІЛ 1: ПРИЇЗД -->
+    <section id="arrival" class="comic-panel">
+      <div class="panel-header hero-header">
+        <span class="step-badge">РОЗДІЛ 1</span>
+        <h2>Приїзд Міші до табору «IT FREINDS»</h2>
+      </div>
+      <div class="panel-body">
+        <p class="story-text">
+          11-річний <strong>Міша</strong> завжди мріяв створювати власні ігри та роботів. Одного сонячного літнього ранку він вийшов із автобуса з яскравим рюкзаком і побачив величезну арку, що сяяла неоновими вогнями: <strong>«IT FREINDS»</strong>! Попереду — найкрутіші канікули в житті.
+        </p>
+
+        <div class="scene-box">
+          <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sun & Clouds -->
+            <circle cx="700" cy="70" r="42" fill="#facc15" stroke="#1e293b" stroke-width="5"/>
+            <g class="cloud-float">
+              <path d="M90 85 Q110 55 145 65 Q175 45 205 70 Q230 75 220 100 L85 100 Q70 95 90 85 Z" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+            </g>
+            <!-- Hills & Ground -->
+            <path d="M0 260 Q200 200 420 265 Q620 220 800 260 L800 360 L0 360 Z" fill="#4ade80" stroke="#1e293b" stroke-width="4"/>
+            <path d="M0 295 Q400 275 800 295 L800 360 L0 360 Z" fill="#22c55e" stroke="#1e293b" stroke-width="4"/>
+            <!-- Path -->
+            <polygon points="340,295 460,295 540,360 260,360" fill="#fde68a" stroke="#1e293b" stroke-width="4"/>
+
+            <!-- Camp Arch Pillars -->
+            <rect x="190" y="130" width="28" height="175" rx="8" fill="#92400e" stroke="#1e293b" stroke-width="5"/>
+            <rect x="582" y="130" width="28" height="175" rx="8" fill="#92400e" stroke="#1e293b" stroke-width="5"/>
+
+            <!-- IT FREINDS Neon Sign -->
+            <g class="neon-sign-text">
+              <rect x="165" y="75" width="470" height="82" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="6"/>
+              <rect x="176" y="86" width="448" height="60" rx="12" fill="none" stroke="#00f5d4" stroke-width="3" stroke-dasharray="10 6"/>
+              <text x="400" y="128" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="42" font-weight="700" fill="#00f5d4" letter-spacing="4">
+                IT FREINDS
+              </text>
+            </g>
+
+            <!-- Tents -->
+            <polygon points="80,290 130,220 180,290" fill="#f97316" stroke="#1e293b" stroke-width="4"/>
+            <polygon points="620,290 675,215 730,290" fill="#ec4899" stroke="#1e293b" stroke-width="4"/>
+
+            <!-- Misha -->
+            <g transform="translate(365, 195)">
+              <!-- Backpack -->
+              <rect x="-12" y="55" width="26" height="42" rx="8" fill="#facc15" stroke="#1e293b" stroke-width="4"/>
+              <!-- Legs -->
+              <rect x="18" y="95" width="14" height="32" rx="5" fill="#1e40af" stroke="#1e293b" stroke-width="4"/>
+              <rect x="38" y="95" width="14" height="32" rx="5" fill="#1e40af" stroke="#1e293b" stroke-width="4"/>
+              <!-- Body -->
+              <rect x="10" y="50" width="50" height="50" rx="14" fill="#3b82f6" stroke="#1e293b" stroke-width="4"/>
+              <!-- Waving Arm -->
+              <path d="M60 65 Q85 45 90 25" fill="none" stroke="#fed7aa" stroke-width="11" stroke-linecap="round"/>
+              <path d="M60 65 Q85 45 90 25" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <!-- Head -->
+              <circle cx="35" cy="26" r="26" fill="#fed7aa" stroke="#1e293b" stroke-width="4"/>
+              <!-- Hair -->
+              <path d="M12 22 Q15 -5 45 2 Q62 8 60 22 Q45 10 12 22 Z" fill="#451a03" stroke="#1e293b" stroke-width="3"/>
+              <!-- Eyes & Smile -->
+              <circle cx="27" cy="24" r="3.5" fill="#1e293b"/>
+              <circle cx="43" cy="24" r="3.5" fill="#1e293b"/>
+              <path d="M26 35 Q35 44 44 35" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Name Tag -->
+            <rect x="342" y="328" width="116" height="26" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <text x="400" y="346" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Міша (11 років)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 2: НОВІ ДРУЗІ -->
+    <section id="friends" class="comic-panel">
+      <div class="panel-header friends-header">
+        <span class="step-badge">РОЗДІЛ 2</span>
+        <h2>Знайомство з Лерою та Артемом біля вогнища</h2>
+      </div>
+      <div class="panel-body">
+        <p class="story-text">
+          Вже першого вечора біля теплого вогнища <strong>Міша</strong> познайомився з двома крутими друзями: дизайнеркою <strong>Лерою</strong>, яка обожнює малювати персонажів, та <strong>Артемом</strong>, який мріє стати розробником ігор. Натискай на кнопки нижче, щоб почути їхні репліки!
+        </p>
+
+        <div class="scene-box" style="background: #1e1b4b;">
+          <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stars -->
+            <circle cx="90" cy="50" r="3" fill="#fef08a"/>
+            <circle cx="210" cy="80" r="2.5" fill="#ffffff"/>
+            <circle cx="380" cy="40" r="3.5" fill="#fef08a"/>
+            <circle cx="590" cy="65" r="3" fill="#ffffff"/>
+            <circle cx="710" cy="45" r="4" fill="#fde047"/>
+            <!-- Ground -->
+            <ellipse cx="400" cy="285" rx="450" ry="70" fill="#14532d" stroke="#1e293b" stroke-width="4"/>
+
+            <!-- Campfire -->
+            <g transform="translate(365, 195)">
+              <rect x="0" y="55" width="70" height="14" rx="6" fill="#78350f" stroke="#1e293b" stroke-width="3" transform="rotate(-12 35 62)"/>
+              <rect x="0" y="55" width="70" height="14" rx="6" fill="#92400e" stroke="#1e293b" stroke-width="3" transform="rotate(12 35 62)"/>
+              <g class="fire-flicker">
+                <path d="M12 58 Q35 -10 58 58 Z" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+                <path d="M22 58 Q35 12 48 58 Z" fill="#facc15"/>
+              </g>
+            </g>
+
+            <!-- Lera (Left) -->
+            <g transform="translate(150, 125)">
+              <rect x="18" y="88" width="44" height="50" rx="14" fill="#ec4899" stroke="#1e293b" stroke-width="4"/>
+              <circle cx="40" cy="45" r="26" fill="#fed7aa" stroke="#1e293b" stroke-width="4"/>
+              <path d="M14 44 Q14 14 40 16 Q66 14 66 44 Q68 62 56 64 Q60 36 40 28 Q20 36 24 64 Q12 62 14 44 Z" fill="#9333ea" stroke="#1e293b" stroke-width="3"/>
+              <circle cx="32" cy="43" r="3" fill="#1e293b"/>
+              <circle cx="48" cy="43" r="3" fill="#1e293b"/>
+              <path d="M32 54 Q40 61 48 54" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <text x="40" y="158" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" fill="#f9a8d4" font-weight="700">Лера</text>
+            </g>
+
+            <!-- Misha (Center-Back) -->
+            <g transform="translate(360, 100)">
+              <rect x="18" y="82" width="44" height="44" rx="14" fill="#3b82f6" stroke="#1e293b" stroke-width="4"/>
+              <circle cx="40" cy="44" r="24" fill="#fed7aa" stroke="#1e293b" stroke-width="4"/>
+              <path d="M18 38 Q22 14 48 18 Q64 24 62 38 Q46 28 18 38 Z" fill="#451a03" stroke="#1e293b" stroke-width="3"/>
+              <circle cx="32" cy="42" r="3" fill="#1e293b"/>
+              <circle cx="48" cy="42" r="3" fill="#1e293b"/>
+              <path d="M32 53 Q40 60 48 53" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <text x="40" y="14" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" fill="#93c5fd" font-weight="700">Міша</text>
+            </g>
+
+            <!-- Artem (Right) -->
+            <g transform="translate(570, 125)">
+              <rect x="18" y="88" width="44" height="50" rx="14" fill="#22c55e" stroke="#1e293b" stroke-width="4"/>
+              <circle cx="40" cy="45" r="26" fill="#fed7aa" stroke="#1e293b" stroke-width="4"/>
+              <path d="M15 36 Q40 8 65 36 Z" fill="#0f172a" stroke="#1e293b" stroke-width="3"/>
+              <circle cx="32" cy="43" r="3" fill="#1e293b"/>
+              <circle cx="48" cy="43" r="3" fill="#1e293b"/>
+              <path d="M32 54 Q40 61 48 54" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <text x="40" y="158" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" fill="#86efac" font-weight="700">Артем</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="dialogue-box" class="speech-bubble">
+          Натисни на кнопку з ім'ям, щоб почати розмову біля вогнища! 🔥
+        </div>
+
+        <div class="friend-buttons">
+          <button class="comic-btn btn-pink" onclick="speak('lera')">🎨 Лера (дизайнерка)</button>
+          <button class="comic-btn btn-blue" onclick="speak('misha')">💻 Міша (кодер)</button>
+          <button class="comic-btn btn-green" onclick="speak('artem')">🎮 Артем (геймдев)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 3: ПРОГРАМУВАННЯ -->
+    <section id="coding" class="comic-panel">
+      <div class="panel-header coding-header">
+        <span class="step-badge">РОЗДІЛ 3</span>
+        <h2>Перша програма Міші: «Робот-Танцівник»</h2>
+      </div>
+      <div class="panel-body">
+        <p class="story-text">
+          Наступного дня друзі відкрили ноутбуки! Лера намалювала дизайн робота, Артем придумав для нього супер-танець, а <strong>Міша</strong> написав справжній код у файлі <code>misha_robot.js</code>. Натисни кнопку запуску, щоб оживити їхній проєкт!
+        </p>
+
+        <div class="coding-grid">
+          <div class="editor-box">
+            <div class="editor-top">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span class="file-tab">misha_robot.js</span>
+            </div>
+            <div class="code-area">
+<span class="cm">// Команда: Міша, Лера та Артем</span>
+<span class="kw">const</span> robot = {
+  owner: <span class="str">"Міша"</span>,
+  team: [<span class="str">"Лера"</span>, <span class="str">"Артем"</span>],
+  camp: <span class="str">"IT FREINDS"</span>,
+  mood: <span class="str">"супер-весело!"</span>
+};
+
+<span class="kw">function</span> <span class="fn">startDance</span>() {
+  robot.lights = <span class="str">"NEON ON"</span>;
+  <span class="fn">playMusic</span>(<span class="str">"camp_party.mp3"</span>);
+  <span class="kw">return</span> <span class="str">"🤖 Біп-буп! Танцюємо!"</span>;
+}
+            </div>
+            <div class="editor-footer">
+              <span style="color: #94a3b8; font-family: monospace;">Готово до запуску</span>
+              <button class="comic-btn btn-yellow" onclick="toggleRobot()">▶ Запустити код Міші</button>
+            </div>
+          </div>
+
+          <div class="robot-stage">
+            <svg id="robot" class="robot-svg" viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg">
+              <!-- Antenna -->
+              <line x1="90" y1="15" x2="90" y2="40" stroke="#1e293b" stroke-width="6"/>
+              <circle id="robot-bulb" cx="90" cy="14" r="10" fill="#94a3b8" stroke="#1e293b" stroke-width="4"/>
+              <!-- Head -->
+              <rect x="45" y="40" width="90" height="58" rx="16" fill="#38bdf8" stroke="#1e293b" stroke-width="5"/>
+              <rect x="58" y="54" width="64" height="30" rx="8" fill="#0f172a"/>
+              <circle id="eye-l" cx="76" cy="69" r="6" fill="#00f5d4"/>
+              <circle id="eye-r" cx="104" cy="69" r="6" fill="#00f5d4"/>
+              <!-- Body -->
+              <rect x="50" y="106" width="80" height="62" rx="14" fill="#a78bfa" stroke="#1e293b" stroke-width="5"/>
+              <text x="90" y="143" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#ffffff">МІША</text>
+              <!-- Arms -->
+              <rect x="20" y="112" width="24" height="14" rx="7" fill="#facc15" stroke="#1e293b" stroke-width="4"/>
+              <rect x="136" y="112" width="24" height="14" rx="7" fill="#facc15" stroke="#1e293b" stroke-width="4"/>
+              <!-- Legs -->
+              <rect x="62" y="168" width="18" height="18" rx="5" fill="#1e293b"/>
+              <rect x="100" y="168" width="18" height="18" rx="5" fill="#1e293b"/>
+            </svg>
+            <div id="robot-status" class="robot-status">
+              Робот чекає на команду...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 4: ВЕСЕЛОЩІ -->
+    <section id="fun" class="comic-panel">
+      <div class="panel-header fun-header">
+        <span class="step-badge">РОЗДІЛ 4</span>
+        <h2>Весела вечірка та найкраще літо!</h2>
+      </div>
+      <div class="panel-body">
+        <p class="story-text">
+          Коли код запрацював, весь табір <strong>IT FREINDS</strong> заплескав у долоні! <strong>Міша</strong>, <strong>Лера</strong> та <strong>Артем</strong> сміялися, танцювали під музику й зрозуміли, що програмувати разом із друзями — це неймовірно весело!
+        </p>
+
+        <div class="party-stage">
+          <div style="font-size: 3rem;">🎉 🤖 🎵 🏕️ 🥳</div>
+          <h3 style="font-size: 1.7rem; margin-top: 10px;">Запусти святковий салют із конфеті!</h3>
+          <button class="comic-btn big-fun-btn" onclick="launchParty()">🎊 Влаштувати веселощі!</button>
+          <div class="fun-counter">Рівень радості: <span id="joy-score">100</span>%</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Створено спеціально для Міші, Лери та Артема • Табір «IT FREINDS» © 2026
+  </footer>
+
+  <script>
+    const dialogues = {
+      lera: "🎨 Лера: «Привіт, Мішо! Я люблю малювати крутих персонажів. Давай разом придумаємо дизайн для нашого робота!»",
+      misha: "💻 Міша: «Ого, це супер-ідея! Я напишу код у misha_robot.js, щоб він умів танцювати й світитися неоном!»",
+      artem: "🎮 Артем: «А я зроблю з цього справжню гру! З такою командою в IT FREINDS ми точно переможемо!»"
+    };
+
+    function speak(who) {
+      const box = document.getElementById('dialogue-box');
+      box.textContent = dialogues[who];
+    }
+
+    let dancing = false;
+    function toggleRobot() {
+      dancing = !dancing;
+      const robot = document.getElementById('robot');
+      const status = document.getElementById('robot-status');
+      const bulb = document.getElementById('robot-bulb');
+
+      if (dancing) {
+        robot.classList.add('robot-dancing');
+        bulb.setAttribute('fill', '#facc15');
+        status.textContent = '🤖 Біп-буп! Код Міші працює! Танцюємо!';
+        launchParty();
+      } else {
+        robot.classList.remove('robot-dancing');
+        bulb.setAttribute('fill', '#94a3b8');
+        status.textContent = 'Робот на паузі.';
+      }
+    }
+
+    let joy = 100;
+    function launchParty() {
+      joy += 25;
+      document.getElementById('joy-score').textContent = joy;
+      const layer = document.getElementById('fx-layer');
+      const symbols = ['🎉', '🎊', '🎵', '🎶', '⭐', '💜', '💙', '✨'];
+
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+        el.style.fontSize = (1.2 + Math.random() * 1.4) + 'rem';
+        layer.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, 4600);
+      }
+    }
+  </script>
+</body>
+</html>
